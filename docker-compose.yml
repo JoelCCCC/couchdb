@@ -1,0 +1,15 @@
+services:
+  couchdb-demo:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: couchdb-interactive-demo:latest
+    container_name: couchdb-interactive-demo
+    ports:
+      - "${PORT:-8080}:80"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/health"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
